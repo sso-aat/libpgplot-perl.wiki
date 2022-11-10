@@ -4,20 +4,22 @@ As of 1:2.21-7 the package switched from pgplot5 to giza, but this did break Vel
 
 Others may have similar problems on Debian or Ubuntu.  Here's a fix that involves rebuilding the package.  Please also contribute to Debian bugs for the package.
 
-## 1. Install tools
-
-```
-sudo apt install devscripts
-```
-
-## 2. Add source packages to source list
+## 1. Add source packages to source list
 
 * add `deb-src` entries to your `/etc/apt/sources.list`,
 * update the package lists with `sudo apt update`,
 
-## 3. Install build dependencies
+## 2. Install build dependencies
 
 * use `apt build-dep libpgplot-perl` to install build dependencies,
+
+## 3. Install packages
+
+```
+sudo apt install git dpkg-dev pgplot5 chrpath
+```
+
+This will also remove _giza-dev_.
 
 ## 4. Clone the repository
 
@@ -29,7 +31,7 @@ cd libpgplot-perl
 ## 5. Build the package for local use
 
 ```
-debuild -b -us -uc
+dpkg-buildpackage -b -us -uc
 ```
 
 The `-b` builds a binary package.  The `-us -uc` avoids signing.
@@ -43,7 +45,7 @@ sudo dpkg -i ../libpgplot-perl_2.28-1anu0_amd64.deb
 ## 7. Hold the package
 
 ```
-sudo apt-mark hold libpgplot-perl_2.28-1anu0_amd64.deb
+sudo apt-mark hold libpgplot-perl
 ```
 
 This is so that it won't be updated by unattended upgrades.
