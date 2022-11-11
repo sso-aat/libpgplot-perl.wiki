@@ -52,4 +52,5 @@ This is so that it won't be updated by unattended upgrades.
 
 # References
 
-* [Debian Bug #869135](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=869135)
+* [Debian Bug #869135](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=869135) package maintainer of Giza suggests switching to Giza,
+* [Debian Bug #1023795](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1023795) upstream notes continuing increased impact.
