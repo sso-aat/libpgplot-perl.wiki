@@ -11,7 +11,11 @@ Others may have similar problems on Debian or Ubuntu.  Here's a fix that involve
 
 ## Install build dependencies
 
-* use `apt build-dep libpgplot-perl` to install build dependencies,
+```
+apt build-dep libpgplot-perl
+```
+
+This installs build dependencies for the existing package, including _giza-dev_.
 
 ## Install packages
 
@@ -27,6 +31,14 @@ This will also remove _giza-dev_.
 git clone https://github.com/sso-aat/libpgplot-perl.git
 cd libpgplot-perl
 ```
+
+## Check build dependencies
+
+```
+dpkg-checkbuilddeps
+```
+
+On some systems, this will show an error for unmet dependencies.  Install these by hand, or use `mk-build-deps -i` from the _devscripts_ package.
 
 ## Build the package for local use
 
